@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/confirmar", "destination": "/rsvp.html" },
+    { "source": "/opcoes", "destination": "/opcoes.html" }
+  ]
+}

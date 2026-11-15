@@ -1,6 +1,7 @@
 {
   "name": "xv-da-yasmin-rsvp",
   "version": "1.0.0",
+  "type": "module",
   "private": true,
   "description": "Confirmação de presença e painel administrativo do XV da Yasmin",
   "scripts": {
@@ -9,12 +10,11 @@
     "dev": "npm run build && tsx watch src/server.ts"
   },
   "dependencies": {
-    "better-sqlite3": "^13.2.0",
+    "@libsql/client": "^0.15.15",
     "dotenv": "^16.4.7",
     "express": "^4.21.2"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.12",
     "@types/express": "^5.0.0",
     "@types/node": "^22.13.4",
     "tsx": "^4.19.3",
