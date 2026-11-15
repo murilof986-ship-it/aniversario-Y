@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --paper: #faf7f2;
-  --paper-shadow: #eee8dd;
-  --gold: #c5a059;
-  --gold-light: #dfc890;
+  --paper: #fff;
+  --paper-shadow: #f0f3ed;
+  --gold: #71806a;
+  --gold-light: #71806a;
   --sage: #71806a;
-  --sage-light: #a4ad97;
-  --rose: #bd8185;
-  --rose-light: #d3a0a0;
-  --blush: #f0dfda;
+  --sage-light: #71806a;
+  --rose: #71806a;
+  --rose-light: #71806a;
+  --blush: #f0f3ed;
   --ink: #3a3a3a;
   --muted: #827a70;
   --error: #a64e58;
@@ -23,8 +23,13 @@ body {
   min-width: 0;
   min-height: 100vh;
   margin: 0;
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(3deg, transparent 0, rgb(145 126 95 / 2%) 1px, transparent 2px, transparent 5px), repeating-linear-gradient(93deg, transparent 0, rgb(145 126 95 / 2%) 1px, transparent 2px, transparent 6px);
+  background-color: #fff;
+  background-image: repeating-linear-gradient(3deg, transparent 0, rgb(145 126 95 / 1.5%) 1px, transparent 2px, transparent 5px), repeating-linear-gradient(93deg, transparent 0, rgb(145 126 95 / 1.5%) 1px, transparent 2px, transparent 6px);
+}
+
+.page-shell, .cover-shell {
+  position: relative;
+  z-index: 1;
 }
 
 button, input { font: inherit; }
@@ -39,11 +44,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .invitation-card {
   position: relative;
-  width: min(100%, 520px);
-  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.4fr);
+  align-items: stretch;
+  width: min(100%, 820px);
+  padding: 10px;
   border: 1px solid var(--gold);
-  background: rgb(250 247 242 / 76%);
+  background: #fff;
   box-shadow: 0 12px 40px rgb(73 57 37 / 8%);
+  overflow: hidden;
 }
 
 .invitation-card::before {
@@ -57,8 +66,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .card-inner {
   position: relative;
   z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
   padding: 29px 24px 23px;
   text-align: center;
+}
+
+.invitation-florals {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: left center;
 }
 
 .brand-logo {
@@ -148,7 +171,7 @@ h1 span {
   width: 100%;
   min-height: 45px;
   padding: 9px 12px;
-  border: 1px solid #d8cbb1;
+  border: 1px solid var(--sage);
   border-radius: 2px;
   outline: none;
   background: rgb(255 255 255 / 54%);
@@ -162,7 +185,7 @@ h1 span {
   box-shadow: 0 0 0 3px rgb(113 128 106 / 14%);
 }
 
-.elegant-form input::placeholder, .search-input::placeholder { color: #aaa194; }
+.elegant-form input::placeholder, .search-input::placeholder { color: var(--sage); }
 
 .pill-button, .outline-button {
   min-height: 46px;
@@ -199,20 +222,14 @@ h1 span {
 }
 
 .card-footer span { color: var(--rose); }
-.corner-ornament { position: absolute; z-index: 1; width: 76px; fill: none; stroke: var(--gold); stroke-width: 0.8; opacity: 0.72; }
-.ornament-top-left { top: 8px; left: 8px; }
-.ornament-bottom-right { right: 8px; bottom: 8px; transform: rotate(180deg); }
-.floral-corner { position: absolute; z-index: 0; width: 92px; height: auto; opacity: 0.58; pointer-events: none; }
-.floral-top-right { top: 9px; right: 9px; }
-.floral-bottom-left { bottom: 9px; left: 9px; transform: rotate(180deg); }
-.success-card { width: min(100%, 520px); }
-.success-card .card-inner { padding-block: 48px; }
+.success-card { width: min(100%, 820px); }
+.success-card .card-inner { align-self: center; padding-block: 48px; }
 .success-copy { max-width: 350px; margin: 23px auto; font-size: 20px; }
 .success-copy strong { color: var(--rose); font-weight: 600; }
 .is-hidden { display: none !important; }
 
 .admin-shell { padding-block: 28px; }
-.login-card { width: min(100%, 500px); }
+.login-card { width: min(100%, 760px); }
 .login-card .card-inner { padding-top: 43px; }
 .login-card .subtitle { margin-bottom: 20px; }
 .back-link {
@@ -223,7 +240,7 @@ h1 span {
 }
 
 .login-card .back-link { position: absolute; top: 5px; left: 5px; }
-.dashboard-card { width: min(100%, 1060px); }
+.dashboard-card { width: min(100%, 1120px); }
 .dashboard-inner { padding: 30px clamp(14px, 4vw, 38px); text-align: left; }
 .dashboard-heading { text-align: center; }
 .dashboard-logo { width: 116px; height: 116px; margin-bottom: 10px; }
@@ -232,16 +249,16 @@ h1 span {
 .dashboard-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 14px; }
 .guest-total { margin: 0; color: var(--muted); font-size: 19px; }
 .guest-total strong { color: var(--sage); font-weight: 600; }
-.outline-button { min-height: 39px; padding: 7px 17px; border-color: var(--sage-light); background: linear-gradient(110deg, var(--sage), var(--sage-light)); color: #fffaf5; font-size: 12px; }
+.outline-button { min-height: 39px; padding: 7px 17px; border-color: var(--sage); background: var(--sage); color: #fffaf5; font-size: 12px; }
 .search-input { margin-bottom: 14px; }
 .table-wrap { overflow-x: auto; border-top: 1px solid var(--gold-light); }
 table { width: 100%; border-collapse: collapse; text-align: left; }
-th, td { padding: 12px 10px; border-bottom: 1px solid #e8dfd1; font-size: 16px; }
+th, td { padding: 12px 10px; border-bottom: 1px solid var(--sage); font-size: 16px; }
 th { color: var(--gold); font-family: "Cinzel", Georgia, serif; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
 td { color: var(--ink); }
 td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underline-offset: 3px; }
-.delete-button { padding: 5px 10px; border: 1px solid #d5b79e; border-radius: 999px; background: transparent; color: var(--rose); cursor: pointer; font-size: 14px; }
-.delete-button:hover { background: #f8ece8; }
+.delete-button { padding: 5px 10px; border: 1px solid var(--sage); border-radius: 999px; background: transparent; color: var(--sage); cursor: pointer; font-size: 14px; }
+.delete-button:hover { background: #f0f3ed; }
 .empty-state { padding: 25px 10px; color: var(--muted); text-align: center; }
 .dashboard-back { margin-top: 20px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
@@ -250,8 +267,8 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   min-width: 0;
   min-height: 100vh;
   min-height: 100svh;
-  background-color: #f3f6eb;
-  background-image: radial-gradient(ellipse at 50% 18%, rgb(255 255 255 / 80%), transparent 58%), repeating-linear-gradient(3deg, transparent 0, rgb(105 126 95 / 2%) 1px, transparent 2px, transparent 5px);
+  background-color: #fff;
+  background-image: radial-gradient(ellipse at 50% 18%, rgb(113 128 106 / 8%), transparent 58%), repeating-linear-gradient(3deg, transparent 0, rgb(105 126 95 / 1.5%) 1px, transparent 2px, transparent 5px);
 }
 
 .cover-shell {
@@ -275,7 +292,8 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 .invitation-link {
   position: relative;
   display: grid;
-  width: min(100%, 365px);
+  width: min(94vw, 480px);
+  grid-template-columns: minmax(0, 1fr);
   isolation: isolate;
   overflow: hidden;
   border-radius: 12px;
@@ -291,14 +309,18 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 }
 
 .invitation-link:focus-visible { outline: 3px solid var(--sage); outline-offset: 5px; }
-.invitation-art { display: block; grid-area: 1 / 1; width: 100%; height: auto; }
+.invitation-art { display: block; grid-column: 1 / -1; grid-row: 1; width: 100%; height: auto; }
+.cover-florals { display: block; grid-column: 1; grid-row: 1; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 .cover-content {
   display: flex;
-  grid-area: 1 / 1;
+  grid-column: 1;
+  grid-row: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 18% 13%;
+  min-width: 0;
+  padding: 18% 7%;
+  text-align: center;
 }
 
 .cover-caption {
@@ -308,7 +330,7 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 }
 
 .cover-logo {
-  width: clamp(102px, 36vw, 145px);
+  width: clamp(82px, 24vw, 112px);
   aspect-ratio: 1;
   margin: 14px 0 4px;
   border-radius: 50%;
@@ -319,7 +341,7 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 .cover-title {
   color: var(--ink);
   font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(27px, 8vw, 37px);
+  font-size: clamp(22px, 6vw, 29px);
   letter-spacing: 0.065em;
   text-transform: uppercase;
 }
@@ -332,14 +354,14 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   text-transform: none;
 }
 
-.cover-date { margin-top: 10px; color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: 13px; letter-spacing: 0.22em; }
+.cover-date { margin-top: 10px; color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: 11px; letter-spacing: 0.16em; }
 .cover-rule { display: flex; width: 95px; align-items: center; gap: 8px; margin: 12px 0 8px; color: var(--gold); font-size: 12px; }
 .cover-rule::before, .cover-rule::after { height: 1px; flex: 1; background: var(--gold-light); content: ""; }
 .cover-open { margin-top: 4px; color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: clamp(10px, 3vw, 12px); letter-spacing: 0.09em; text-transform: uppercase; }
 .cover-hint { max-width: 290px; font-size: 16px; }
 
 .options-shell { padding-block: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-bottom)); }
-.options-card { width: min(100%, 520px); }
+.options-card { width: min(100%, 820px); }
 .options-inner { padding: 29px 24px 23px; }
 .options-logo { width: 124px; height: 124px; margin-bottom: 12px; }
 .options-prompt { margin: 15px 0 12px; color: var(--muted); font-size: 19px; }
@@ -362,7 +384,7 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 .invitation-option:hover, .invitation-option:focus-visible {
   transform: translateY(-1px);
   border-color: var(--sage-light);
-  background: #f5f7ef;
+  background: #f0f3ed;
 }
 
 .invitation-option:focus-visible { outline: 3px solid rgb(113 128 106 / 35%); outline-offset: 3px; }
@@ -371,12 +393,12 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 .option-copy strong { color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: 13px; font-weight: 500; letter-spacing: 0.035em; }
 .option-copy > span { color: var(--muted); font-size: 15px; line-height: 1.25; }
 .option-arrow { color: var(--gold); font-size: 23px; text-align: right; }
-.option-location { border-color: #d3ddd0; }
+.option-location { border-color: var(--sage); }
 .options-back { margin-top: 20px; }
 
 @media (min-width: 600px) {
   .page-shell { padding: 48px 24px; }
-  .invitation-card { padding: 15px; }
+  .invitation-card { padding: 12px; }
   .card-inner { padding: 37px 43px 28px; }
   .login-card .card-inner { padding-top: 48px; }
 }
@@ -398,12 +420,14 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   }
 
   .invitation-card {
+    grid-template-columns: minmax(48px, 20%) minmax(0, 1fr);
     width: 100%;
-    padding: 8px;
+    padding: 6px;
   }
 
   .invitation-card::before { inset: 4px; }
-  .card-inner { padding: 22px 16px 19px; }
+  .card-inner { padding: 22px 12px 19px; }
+  .invitation-florals { min-height: 0; }
   .brand-logo { width: clamp(112px, 38vw, 150px); height: auto; aspect-ratio: 1; margin-bottom: 12px; }
   .admin-logo { width: clamp(112px, 36vw, 138px); }
   .dashboard-logo { width: clamp(92px, 28vw, 112px); }
@@ -416,12 +440,6 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   .elegant-form input, .search-input { min-height: 48px; font-size: 16px; }
   .pill-button { min-height: 50px; width: 100%; }
   .card-footer { margin-top: 16px; }
-  .corner-ornament { width: 55px; }
-  .ornament-top-left { top: 5px; left: 5px; }
-  .ornament-bottom-right { right: 5px; bottom: 5px; }
-  .floral-corner { width: 67px; opacity: 0.48; }
-  .floral-top-right { top: 5px; right: 5px; }
-  .floral-bottom-left { bottom: 5px; left: 5px; }
   .success-card .card-inner { padding-block: 34px; }
   .login-card .card-inner { padding-top: 38px; }
   .login-card .back-link { top: 3px; left: 3px; }
@@ -431,6 +449,33 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   .dashboard-toolbar { flex-direction: column; align-items: stretch; margin: 18px 0 12px; }
   .guest-total { font-size: 18px; }
   .outline-button { min-height: 44px; width: 100%; }
+  .delete-button { min-height: 40px; }
+}
+
+@media (max-width: 380px) {
+  .cover-shell { gap: 9px; padding-inline: 24px; }
+  .invitation-link { width: 100%; }
+  .cover-content { padding-inline: 5%; }
+  .cover-logo { width: clamp(70px, 22vw, 95px); }
+  .cover-caption { font-size: 12px; }
+  .cover-title { font-size: clamp(19px, 6vw, 24px); }
+  .cover-date { font-size: 11px; }
+  .cover-open { font-size: 9px; }
+}
+
+@media (max-width: 640px) {
+  .options-shell { padding-inline: 12px; }
+  .options-card { width: 100%; }
+  .options-inner { padding: 22px 15px 19px; }
+  .options-logo { width: 112px; height: 112px; }
+  .invitation-option { grid-template-columns: 30px minmax(0, 1fr) 16px; gap: 9px; min-height: 72px; padding: 11px 12px; }
+  .invitation-option > svg { width: 24px; height: 24px; }
+  .option-copy strong { font-size: 12px; }
+  .option-copy > span { font-size: 14px; }
+}
+
+@media (max-width: 1000px) {
+  .dashboard-toolbar { flex-wrap: wrap; }
   .table-wrap { overflow: visible; border-top: 0; }
   table, tbody { display: block; width: 100%; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
@@ -440,12 +485,12 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
     margin-bottom: 10px;
     padding: 11px;
     border: 1px solid var(--gold-light);
-    background: rgb(255 255 255 / 42%);
+    background: rgb(255 255 255 / 54%);
   }
   tbody td {
     display: grid;
-    grid-template-columns: minmax(100px, 38%) minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
     padding: 3px 0;
     border: 0;
     overflow-wrap: anywhere;
@@ -461,28 +506,6 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   }
   tbody td.empty-state { display: block; padding: 15px 5px; text-align: center; }
   tbody td.empty-state::before { content: none; }
-  .delete-button { min-height: 40px; }
-}
-
-@media (max-width: 380px) {
-  .cover-shell { gap: 9px; padding-inline: 24px; }
-  .cover-content { padding-inline: 12%; }
-  .cover-logo { width: clamp(94px, 33vw, 118px); }
-  .cover-caption { font-size: 13px; }
-  .cover-title { font-size: clamp(24px, 8vw, 29px); }
-  .cover-date { font-size: 11px; }
-  .cover-open { font-size: 9px; }
-}
-
-@media (max-width: 640px) {
-  .options-shell { padding-inline: 12px; }
-  .options-card { width: 100%; }
-  .options-inner { padding: 22px 15px 19px; }
-  .options-logo { width: 112px; height: 112px; }
-  .invitation-option { grid-template-columns: 30px minmax(0, 1fr) 16px; gap: 9px; min-height: 72px; padding: 11px 12px; }
-  .invitation-option > svg { width: 24px; height: 24px; }
-  .option-copy strong { font-size: 12px; }
-  .option-copy > span { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
