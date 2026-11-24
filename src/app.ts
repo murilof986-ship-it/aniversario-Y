@@ -206,6 +206,26 @@ app.use((error: unknown, _request: Request, response: Response, next: NextFuncti
     return;
   }
   console.error("Erro ao processar requisição da API:", error);
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "type" in error &&
+    error.type === "entity.parse.failed"
+  ) {
+    response.status(400).json({ error: "O corpo da solicitação não é um JSON válido." });
+    return;
+  }
+  const status =
+    typeof error === "object" &&
+    error !== null &&
+    "status" in error &&
+    typeof error.status === "number"
+      ? error.status
+      : 500;
+  if (status >= 400 && status < 500) {
+    response.status(status).json({ error: "A solicitação não pôde ser processada." });
+    return;
+  }
   response.status(500).json({ error: "Não foi possível processar a solicitação." });
 });
 

@@ -1,4 +1,11 @@
 "use strict";
+function getRsvpErrorMessage(error, fallback) {
+    if (!(error instanceof Error))
+        return fallback;
+    if (/fetch|network|failed/i.test(error.message))
+        return fallback;
+    return error.message;
+}
 const form = document.querySelector("#rsvp-form");
 const phoneInput = document.querySelector("#phone");
 const submitButton = document.querySelector("#submit-button");
@@ -37,7 +44,13 @@ form?.addEventListener("submit", async (event) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, phone: phoneInput?.value ?? "" }),
         });
-        const result = (await response.json());
+        let result;
+        try {
+            result = (await response.json());
+        }
+        catch {
+            throw new Error("O servidor retornou uma resposta inválida.");
+        }
         if (!response.ok)
             throw new Error(result.error ?? "Não foi possível confirmar.");
         const confirmationName = document.querySelector("#confirmed-name");
@@ -47,8 +60,7 @@ form?.addEventListener("submit", async (event) => {
         successCard?.classList.remove("is-hidden");
     }
     catch (error) {
-        formMessage.textContent =
-            error instanceof Error ? error.message : "Não foi possível confirmar. Tente novamente.";
+        formMessage.textContent = getRsvpErrorMessage(error, "Não foi possível confirmar. Tente novamente.");
         formMessage.classList.add("is-error");
         submitButton.disabled = false;
         submitButton.textContent = "Confirmar Presença";

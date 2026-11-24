@@ -14,10 +14,24 @@ function getToken() {
 }
 function formatDate(value) {
     const date = new Date(`${value.replace(" ", "T")}Z`);
+    if (Number.isNaN(date.getTime()))
+        return "Data indisponível";
     return new Intl.DateTimeFormat("pt-BR", {
         dateStyle: "short",
         timeStyle: "short",
     }).format(date);
+}
+function getAdminErrorMessage(error, fallback) {
+    if (!(error instanceof Error))
+        return fallback;
+    if (/fetch|network|failed/i.test(error.message))
+        return fallback;
+    return error.message;
+}
+function whatsappUrl(phone) {
+    const digits = phone.replace(/\D/g, "");
+    const internationalDigits = digits.startsWith("55") ? digits : `55${digits}`;
+    return `https://wa.me/${internationalDigits}`;
 }
 function showLogin() {
     dashboard?.classList.add("is-hidden");
@@ -33,9 +47,15 @@ async function loadGuests() {
         showLogin();
         return;
     }
-    const response = await fetch("/api/admin/guests", {
-        headers: { Authorization: `Bearer ${token}` },
-    });
+    let response;
+    try {
+        response = await fetch("/api/admin/guests", {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+    }
+    catch {
+        throw new Error("Não foi possível conectar ao servidor.");
+    }
     if (response.status === 401) {
         sessionStorage.removeItem(tokenStorageKey);
         showLogin();
@@ -43,10 +63,19 @@ async function loadGuests() {
     }
     if (!response.ok)
         throw new Error("Não foi possível carregar a lista de convidados.");
-    const result = (await response.json());
+    let result;
+    try {
+        result = (await response.json());
+    }
+    catch {
+        throw new Error("O servidor retornou uma resposta inválida.");
+    }
+    if (!Array.isArray(result.guests)) {
+        throw new Error("O servidor retornou uma lista de convidados inválida.");
+    }
     guests = result.guests;
     if (totalCount)
-        totalCount.textContent = String(result.total);
+        totalCount.textContent = String(result.total ?? guests.length);
     showDashboard();
     renderGuests();
 }
@@ -76,7 +105,7 @@ function renderGuests() {
         const deleteButton = document.createElement("button");
         nameCell.textContent = guest.name;
         nameCell.dataset.label = "Convidado";
-        phoneLink.href = `https://wa.me/55${guest.phone}`;
+        phoneLink.href = whatsappUrl(guest.phone);
         phoneLink.target = "_blank";
         phoneLink.rel = "noopener noreferrer";
         phoneLink.textContent = guest.phone;
@@ -98,23 +127,28 @@ function renderGuests() {
 async function deleteGuest(guest) {
     if (!window.confirm("Deseja realmente remover este convidado?"))
         return;
-    const response = await fetch(`/api/admin/guests/${guest.id}`, {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${getToken() ?? ""}` },
-    });
-    if (response.status === 401) {
-        sessionStorage.removeItem(tokenStorageKey);
-        showLogin();
-        return;
+    try {
+        const response = await fetch(`/api/admin/guests/${guest.id}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${getToken() ?? ""}` },
+        });
+        if (response.status === 401) {
+            sessionStorage.removeItem(tokenStorageKey);
+            showLogin();
+            return;
+        }
+        if (!response.ok) {
+            window.alert("Não foi possível excluir este convidado. Tente novamente.");
+            return;
+        }
+        guests = guests.filter((item) => item.id !== guest.id);
+        if (totalCount)
+            totalCount.textContent = String(guests.length);
+        renderGuests();
     }
-    if (!response.ok) {
-        window.alert("Não foi possível excluir este convidado. Tente novamente.");
-        return;
+    catch {
+        window.alert("Não foi possível conectar ao servidor para excluir este convidado.");
     }
-    guests = guests.filter((item) => item.id !== guest.id);
-    if (totalCount)
-        totalCount.textContent = String(guests.length);
-    renderGuests();
 }
 loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -132,7 +166,13 @@ loginForm?.addEventListener("submit", async (event) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ password: passwordInput.value }),
         });
-        const result = (await response.json());
+        let result;
+        try {
+            result = (await response.json());
+        }
+        catch {
+            throw new Error("O servidor retornou uma resposta inválida.");
+        }
         if (!response.ok || !result.token) {
             throw new Error(result.error ?? "Não foi possível entrar.");
         }
@@ -141,8 +181,7 @@ loginForm?.addEventListener("submit", async (event) => {
         await loadGuests();
     }
     catch (error) {
-        loginMessage.textContent =
-            error instanceof Error ? error.message : "Não foi possível entrar. Tente novamente.";
+        loginMessage.textContent = getAdminErrorMessage(error, "Não foi possível entrar. Tente novamente.");
         loginMessage.classList.add("is-error");
     }
     finally {
@@ -157,6 +196,8 @@ exportButton?.addEventListener("click", async () => {
         ...guests.map((guest) => [guest.name, guest.phone, formatDate(guest.created_at)].map(csvCell).join(";")),
     ].join("\r\n");
     try {
+        if (!navigator.clipboard?.writeText)
+            throw new Error("Área de transferência indisponível.");
         await navigator.clipboard.writeText(csv);
         exportButton.textContent = "Lista copiada!";
         window.setTimeout(() => {
@@ -166,10 +207,11 @@ exportButton?.addEventListener("click", async () => {
     catch {
         const file = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(file);
+        const url = URL.createObjectURL(file);
+        link.href = url;
         link.download = "confirmados-xv-yasmin.csv";
         link.click();
-        URL.revokeObjectURL(link.href);
+        window.setTimeout(() => URL.revokeObjectURL(url), 0);
     }
 });
 function csvCell(value) {
@@ -177,8 +219,7 @@ function csvCell(value) {
 }
 void loadGuests().catch((error) => {
     if (loginMessage) {
-        loginMessage.textContent =
-            error instanceof Error ? error.message : "Não foi possível carregar o painel.";
+        loginMessage.textContent = getAdminErrorMessage(error, "Não foi possível carregar o painel.");
         loginMessage.classList.add("is-error");
     }
 });

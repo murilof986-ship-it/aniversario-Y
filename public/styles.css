@@ -1,16 +1,16 @@
 :root {
   color-scheme: light;
   --paper: #fff;
-  --paper-shadow: #f0f3ed;
-  --gold: #71806a;
-  --gold-light: #71806a;
+  --paper-shadow: #f5f0ee;
+  --gold: #c5a059;
+  --gold-light: #d8c49a;
   --sage: #71806a;
-  --sage-light: #71806a;
-  --rose: #71806a;
-  --rose-light: #71806a;
-  --blush: #f0f3ed;
+  --sage-light: #96a58b;
+  --rose: #c58f94;
+  --rose-light: #dfbfc1;
+  --blush: #f5eeee;
   --ink: #3a3a3a;
-  --muted: #827a70;
+  --muted: #81786d;
   --error: #a64e58;
   font-family: "Cormorant Garamond", Georgia, serif;
   color: var(--ink);
@@ -58,7 +58,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .invitation-card::before {
   position: absolute;
   inset: 5px;
-  border: 1px solid rgb(197 160 89 / 53%);
+  border: 1px solid color-mix(in srgb, var(--gold) 53%, transparent);
   content: "";
   pointer-events: none;
 }
@@ -163,7 +163,7 @@ h1 span {
 
 .elegant-form label {
   margin-top: 6px;
-  color: var(--ink);
+  color: var(--rose);
   font-size: 16px;
 }
 
@@ -182,7 +182,7 @@ h1 span {
 
 .elegant-form input:focus, .search-input:focus {
   border-color: var(--sage-light);
-  box-shadow: 0 0 0 3px rgb(113 128 106 / 14%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage) 14%, transparent);
 }
 
 .elegant-form input::placeholder, .search-input::placeholder { color: var(--sage); }
@@ -192,7 +192,7 @@ h1 span {
   border: 1px solid var(--gold);
   border-radius: 999px;
   background: var(--sage);
-  color: #fffaf5;
+  color: #fffdf7;
   cursor: pointer;
   font-family: "Cinzel", Georgia, serif;
   font-size: 13px;
@@ -226,6 +226,8 @@ h1 span {
 .success-card .card-inner { align-self: center; padding-block: 48px; }
 .success-copy { max-width: 350px; margin: 23px auto; font-size: 20px; }
 .success-copy strong { color: var(--rose); font-weight: 600; }
+#rsvp-card, #success-card, .invitation-card.options-card { grid-template-columns: minmax(0, 1fr); }
+#rsvp-card > .card-inner, #success-card > .card-inner, .invitation-card.options-card > .card-inner { grid-column: 1; }
 .is-hidden { display: none !important; }
 
 .admin-shell { padding-block: 28px; }
@@ -249,7 +251,7 @@ h1 span {
 .dashboard-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 14px; }
 .guest-total { margin: 0; color: var(--muted); font-size: 19px; }
 .guest-total strong { color: var(--sage); font-weight: 600; }
-.outline-button { min-height: 39px; padding: 7px 17px; border-color: var(--sage); background: var(--sage); color: #fffaf5; font-size: 12px; }
+.outline-button { min-height: 39px; padding: 7px 17px; border-color: var(--sage); background: var(--sage); color: #fffdf7; font-size: 12px; }
 .search-input { margin-bottom: 14px; }
 .table-wrap { overflow-x: auto; border-top: 1px solid var(--gold-light); }
 table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -258,7 +260,7 @@ th { color: var(--gold); font-family: "Cinzel", Georgia, serif; font-size: 11px;
 td { color: var(--ink); }
 td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underline-offset: 3px; }
 .delete-button { padding: 5px 10px; border: 1px solid var(--sage); border-radius: 999px; background: transparent; color: var(--sage); cursor: pointer; font-size: 14px; }
-.delete-button:hover { background: #f0f3ed; }
+.delete-button:hover { background: var(--blush); }
 .empty-state { padding: 25px 10px; color: var(--muted); text-align: center; }
 .dashboard-back { margin-top: 20px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
@@ -267,8 +269,8 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   min-width: 0;
   min-height: 100vh;
   min-height: 100svh;
-  background-color: #fff;
-  background-image: radial-gradient(ellipse at 50% 18%, rgb(113 128 106 / 8%), transparent 58%), repeating-linear-gradient(3deg, transparent 0, rgb(105 126 95 / 1.5%) 1px, transparent 2px, transparent 5px);
+  background-color: #f5f3e9;
+  background-image: none;
 }
 
 .cover-shell {
@@ -277,27 +279,19 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   min-height: 100svh;
   align-content: center;
   justify-items: center;
-  gap: 12px;
-  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  gap: 0;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
   text-align: center;
-}
-
-.cover-overline, .cover-hint {
-  margin: 0;
-  color: var(--sage);
-  font-size: 17px;
-  font-style: italic;
 }
 
 .invitation-link {
   position: relative;
-  display: grid;
-  width: min(94vw, 480px);
-  grid-template-columns: minmax(0, 1fr);
+  display: inline-block;
+  max-width: min(94vw, 480px);
+  max-height: calc(100svh - 24px);
   isolation: isolate;
   overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 16px 42px rgb(60 77 54 / 16%), 0 3px 8px rgb(60 77 54 / 9%);
+  box-shadow: 0 10px 28px rgb(60 67 47 / 15%);
   color: inherit;
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
@@ -305,66 +299,23 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 
 .invitation-link:hover, .invitation-link:focus-visible {
   transform: translateY(-3px);
-  box-shadow: 0 20px 48px rgb(60 77 54 / 21%), 0 4px 10px rgb(60 77 54 / 11%);
+  box-shadow: 0 14px 34px rgb(60 67 47 / 20%);
 }
 
 .invitation-link:focus-visible { outline: 3px solid var(--sage); outline-offset: 5px; }
-.invitation-art { display: block; grid-column: 1 / -1; grid-row: 1; width: 100%; height: auto; }
-.cover-florals { display: block; grid-column: 1; grid-row: 1; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
-.cover-content {
-  display: flex;
-  grid-column: 1;
-  grid-row: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding: 18% 7%;
-  text-align: center;
+.invitation-art {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 24px);
 }
-
-.cover-caption {
-  color: var(--sage);
-  font-size: clamp(14px, 4vw, 17px);
-  font-style: italic;
-}
-
-.cover-logo {
-  width: clamp(82px, 24vw, 112px);
-  aspect-ratio: 1;
-  margin: 14px 0 4px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 3px 12px rgb(83 101 76 / 10%);
-}
-
-.cover-title {
-  color: var(--ink);
-  font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(22px, 6vw, 29px);
-  letter-spacing: 0.065em;
-  text-transform: uppercase;
-}
-
-.cover-title span {
-  color: var(--sage);
-  font-family: "Alex Brush", cursive;
-  font-size: 1.17em;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.cover-date { margin-top: 10px; color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: 11px; letter-spacing: 0.16em; }
-.cover-rule { display: flex; width: 95px; align-items: center; gap: 8px; margin: 12px 0 8px; color: var(--gold); font-size: 12px; }
-.cover-rule::before, .cover-rule::after { height: 1px; flex: 1; background: var(--gold-light); content: ""; }
-.cover-open { margin-top: 4px; color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: clamp(10px, 3vw, 12px); letter-spacing: 0.09em; text-transform: uppercase; }
-.cover-hint { max-width: 290px; font-size: 16px; }
 
 .options-shell { padding-block: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-bottom)); }
 .options-card { width: min(100%, 820px); }
 .options-inner { padding: 29px 24px 23px; }
 .options-logo { width: 124px; height: 124px; margin-bottom: 12px; }
-.options-prompt { margin: 15px 0 12px; color: var(--muted); font-size: 19px; }
+.options-prompt { margin: 15px 0 12px; color: var(--rose); font-size: 19px; }
 .invitation-options { display: grid; gap: 12px; text-align: left; }
 .invitation-option {
   display: grid;
@@ -384,10 +335,10 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
 .invitation-option:hover, .invitation-option:focus-visible {
   transform: translateY(-1px);
   border-color: var(--sage-light);
-  background: #f0f3ed;
+  background: var(--blush);
 }
 
-.invitation-option:focus-visible { outline: 3px solid rgb(113 128 106 / 35%); outline-offset: 3px; }
+.invitation-option:focus-visible { outline: 3px solid color-mix(in srgb, var(--sage) 35%, transparent); outline-offset: 3px; }
 .invitation-option > svg { width: 27px; height: 27px; }
 .option-copy { display: grid; gap: 3px; }
 .option-copy strong { color: var(--sage); font-family: "Cinzel", Georgia, serif; font-size: 13px; font-weight: 500; letter-spacing: 0.035em; }
@@ -450,17 +401,6 @@ td a { color: var(--sage); text-decoration-color: var(--sage-light); text-underl
   .guest-total { font-size: 18px; }
   .outline-button { min-height: 44px; width: 100%; }
   .delete-button { min-height: 40px; }
-}
-
-@media (max-width: 380px) {
-  .cover-shell { gap: 9px; padding-inline: 24px; }
-  .invitation-link { width: 100%; }
-  .cover-content { padding-inline: 5%; }
-  .cover-logo { width: clamp(70px, 22vw, 95px); }
-  .cover-caption { font-size: 12px; }
-  .cover-title { font-size: clamp(19px, 6vw, 24px); }
-  .cover-date { font-size: 11px; }
-  .cover-open { font-size: 9px; }
 }
 
 @media (max-width: 640px) {
