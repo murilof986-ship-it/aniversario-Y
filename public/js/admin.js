@@ -7,6 +7,8 @@ const guestRows = document.querySelector("#guest-rows");
 const totalCount = document.querySelector("#total-count");
 const searchInput = document.querySelector("#guest-search");
 const exportButton = document.querySelector("#export-button");
+const logoutButton = document.querySelector("#logout-button");
+const dashboardStatus = document.querySelector("#dashboard-status");
 const tokenStorageKey = "yasmin-admin-token";
 let guests = [];
 function getToken() {
@@ -41,19 +43,31 @@ function showDashboard() {
     loginCard?.classList.add("is-hidden");
     dashboard?.classList.remove("is-hidden");
 }
+function setDashboardStatus(message, type = "loading") {
+    if (!dashboardStatus)
+        return;
+    dashboardStatus.textContent = message;
+    dashboardStatus.className = `dashboard-status dashboard-status-${type}`;
+}
+function clearDashboardStatus() {
+    dashboardStatus?.classList.add("is-hidden");
+}
 async function loadGuests() {
     const token = getToken();
     if (!token) {
         showLogin();
         return;
     }
+    setDashboardStatus("Carregando confirmações...");
     let response;
     try {
         response = await fetch("/api/admin/guests", {
             headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
         });
     }
     catch {
+        setDashboardStatus("Não foi possível conectar ao servidor.", "error");
         throw new Error("Não foi possível conectar ao servidor.");
     }
     if (response.status === 401) {
@@ -61,16 +75,20 @@ async function loadGuests() {
         showLogin();
         return;
     }
-    if (!response.ok)
+    if (!response.ok) {
+        setDashboardStatus("Não foi possível carregar a lista de convidados.", "error");
         throw new Error("Não foi possível carregar a lista de convidados.");
+    }
     let result;
     try {
         result = (await response.json());
     }
     catch {
+        setDashboardStatus("O servidor retornou uma resposta inválida.", "error");
         throw new Error("O servidor retornou uma resposta inválida.");
     }
     if (!Array.isArray(result.guests)) {
+        setDashboardStatus("A resposta da lista está incompleta.", "error");
         throw new Error("O servidor retornou uma lista de convidados inválida.");
     }
     guests = result.guests;
@@ -78,6 +96,7 @@ async function loadGuests() {
         totalCount.textContent = String(result.total ?? guests.length);
     showDashboard();
     renderGuests();
+    clearDashboardStatus();
 }
 function renderGuests() {
     if (!guestRows || !searchInput)
@@ -127,6 +146,7 @@ function renderGuests() {
 async function deleteGuest(guest) {
     if (!window.confirm("Deseja realmente remover este convidado?"))
         return;
+    setDashboardStatus("Excluindo confirmação...");
     try {
         const response = await fetch(`/api/admin/guests/${guest.id}`, {
             method: "DELETE",
@@ -138,18 +158,27 @@ async function deleteGuest(guest) {
             return;
         }
         if (!response.ok) {
-            window.alert("Não foi possível excluir este convidado. Tente novamente.");
+            setDashboardStatus("Não foi possível excluir este convidado.", "error");
             return;
         }
         guests = guests.filter((item) => item.id !== guest.id);
         if (totalCount)
             totalCount.textContent = String(guests.length);
         renderGuests();
+        setDashboardStatus("Confirmação excluída.", "success");
+        window.setTimeout(clearDashboardStatus, 1800);
     }
     catch {
-        window.alert("Não foi possível conectar ao servidor para excluir este convidado.");
+        setDashboardStatus("Não foi possível conectar ao servidor.", "error");
     }
 }
+logoutButton?.addEventListener("click", () => {
+    sessionStorage.removeItem(tokenStorageKey);
+    guests = [];
+    if (searchInput)
+        searchInput.value = "";
+    showLogin();
+});
 loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const passwordInput = loginForm.querySelector("#admin-password");

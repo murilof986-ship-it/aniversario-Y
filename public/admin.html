@@ -14,15 +14,12 @@
   </head>
   <body>
     <main class="page-shell admin-shell">
-      <section class="invitation-card login-card" id="login-card">
-        <img class="invitation-florals" src="/floral-border.png" alt="" aria-hidden="true">
-        <div class="card-inner">
-          <a class="back-link" href="/" aria-label="Voltar ao convite">← Convite</a>
-          <img class="brand-logo admin-logo" src="/logo-yasmin.jpeg" alt="Logo de Yasmin com flores e folhagens verdes">
-          <p class="eyebrow">Acesso reservado</p>
-          <h1>XV <span>da</span> Yasmin</h1>
-          <div class="gold-divider"><span>✦</span></div>
-          <p class="subtitle">Painel Administrativo</p>
+      <section class="admin-panel login-card" id="login-card">
+        <div class="admin-login-inner">
+          <a class="admin-back-link" href="/" aria-label="Voltar ao convite">← Voltar ao convite</a>
+          <p class="admin-eyebrow">XV da Yasmin</p>
+          <h1>Painel <span>administrativo</span></h1>
+          <p class="admin-login-copy">Acesso reservado às confirmações do evento.</p>
           <form id="login-form" class="elegant-form">
             <label for="admin-password">Senha de Administrador</label>
             <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
@@ -32,18 +29,20 @@
         </div>
       </section>
 
-      <section class="invitation-card dashboard-card is-hidden" id="dashboard">
-        <img class="invitation-florals" src="/floral-border.png" alt="" aria-hidden="true">
-        <div class="card-inner dashboard-inner">
-          <div class="dashboard-heading">
-            <img class="brand-logo dashboard-logo" src="/logo-yasmin.jpeg" alt="Logo de Yasmin com flores e folhagens verdes">
-            <p class="eyebrow">XV da Yasmin</p>
-            <h1>Lista de <span>presença</span></h1>
-          </div>
+      <section class="admin-panel dashboard-card is-hidden" id="dashboard">
+        <div class="dashboard-inner">
+          <header class="dashboard-heading">
+            <div>
+              <p class="admin-eyebrow">XV da Yasmin</p>
+              <h1>Lista de <span>presença</span></h1>
+            </div>
+            <button class="logout-button" id="logout-button" type="button">Sair</button>
+          </header>
           <div class="dashboard-toolbar">
             <p class="guest-total">Total de Confirmados: <strong id="total-count">0</strong></p>
             <button class="outline-button" type="button" id="export-button">Copiar lista</button>
           </div>
+          <p class="dashboard-status is-hidden" id="dashboard-status" role="status" aria-live="polite"></p>
           <label class="visually-hidden" for="guest-search">Buscar por nome ou telefone</label>
           <input class="search-input" id="guest-search" type="search" placeholder="Buscar por nome ou telefone...">
           <div class="table-wrap">

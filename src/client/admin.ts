@@ -19,6 +19,8 @@ const guestRows = document.querySelector<HTMLElement>("#guest-rows");
 const totalCount = document.querySelector<HTMLElement>("#total-count");
 const searchInput = document.querySelector<HTMLInputElement>("#guest-search");
 const exportButton = document.querySelector<HTMLButtonElement>("#export-button");
+const logoutButton = document.querySelector<HTMLButtonElement>("#logout-button");
+const dashboardStatus = document.querySelector<HTMLElement>("#dashboard-status");
 const tokenStorageKey = "yasmin-admin-token";
 let guests: Guest[] = [];
 
@@ -57,19 +59,32 @@ function showDashboard(): void {
   dashboard?.classList.remove("is-hidden");
 }
 
+function setDashboardStatus(message: string, type: "loading" | "error" | "success" = "loading"): void {
+  if (!dashboardStatus) return;
+  dashboardStatus.textContent = message;
+  dashboardStatus.className = `dashboard-status dashboard-status-${type}`;
+}
+
+function clearDashboardStatus(): void {
+  dashboardStatus?.classList.add("is-hidden");
+}
+
 async function loadGuests(): Promise<void> {
   const token = getToken();
   if (!token) {
     showLogin();
     return;
   }
+  setDashboardStatus("Carregando confirmações...");
 
   let response: Response;
   try {
     response = await fetch("/api/admin/guests", {
       headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
     });
   } catch {
+    setDashboardStatus("Não foi possível conectar ao servidor.", "error");
     throw new Error("Não foi possível conectar ao servidor.");
   }
   if (response.status === 401) {
@@ -77,21 +92,27 @@ async function loadGuests(): Promise<void> {
     showLogin();
     return;
   }
-  if (!response.ok) throw new Error("Não foi possível carregar a lista de convidados.");
+  if (!response.ok) {
+    setDashboardStatus("Não foi possível carregar a lista de convidados.", "error");
+    throw new Error("Não foi possível carregar a lista de convidados.");
+  }
 
   let result: GuestListResponse;
   try {
     result = (await response.json()) as GuestListResponse;
   } catch {
+    setDashboardStatus("O servidor retornou uma resposta inválida.", "error");
     throw new Error("O servidor retornou uma resposta inválida.");
   }
   if (!Array.isArray(result.guests)) {
+    setDashboardStatus("A resposta da lista está incompleta.", "error");
     throw new Error("O servidor retornou uma lista de convidados inválida.");
   }
   guests = result.guests;
   if (totalCount) totalCount.textContent = String(result.total ?? guests.length);
   showDashboard();
   renderGuests();
+  clearDashboardStatus();
 }
 
 function renderGuests(): void {
@@ -146,6 +167,7 @@ function renderGuests(): void {
 
 async function deleteGuest(guest: Guest): Promise<void> {
   if (!window.confirm("Deseja realmente remover este convidado?")) return;
+  setDashboardStatus("Excluindo confirmação...");
   try {
     const response = await fetch(`/api/admin/guests/${guest.id}`, {
       method: "DELETE",
@@ -157,16 +179,25 @@ async function deleteGuest(guest: Guest): Promise<void> {
       return;
     }
     if (!response.ok) {
-      window.alert("Não foi possível excluir este convidado. Tente novamente.");
+      setDashboardStatus("Não foi possível excluir este convidado.", "error");
       return;
     }
     guests = guests.filter((item) => item.id !== guest.id);
     if (totalCount) totalCount.textContent = String(guests.length);
     renderGuests();
+    setDashboardStatus("Confirmação excluída.", "success");
+    window.setTimeout(clearDashboardStatus, 1800);
   } catch {
-    window.alert("Não foi possível conectar ao servidor para excluir este convidado.");
+    setDashboardStatus("Não foi possível conectar ao servidor.", "error");
   }
 }
+
+logoutButton?.addEventListener("click", () => {
+  sessionStorage.removeItem(tokenStorageKey);
+  guests = [];
+  if (searchInput) searchInput.value = "";
+  showLogin();
+});
 
 loginForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
