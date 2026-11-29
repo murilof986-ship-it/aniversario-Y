@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Sugestões de presentes para os 15 anos da Yasmin.">
+    <title>Lista de presentes | XV da Yasmin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/js/gifts.js" defer></script>
+  </head>
+  <body class="cover-page">
+    <main class="cover-shell gifts-shell">
+      <article class="gift-image-card">
+        <img
+          class="gift-image"
+          id="gift-image"
+          src="/lista-presentes.png"
+          alt="Lista de presentes da Yasmin"
+          width="768"
+          height="1376"
+          loading="eager"
+          decoding="async"
+        >
+        <p class="gift-image-message" id="gift-image-message" role="alert" hidden>
+          Não foi possível carregar a lista de presentes.
+          <button class="gift-image-retry" id="gift-image-retry" type="button">Tentar novamente</button>
+        </p>
+        <a class="back-link gift-image-back" href="/opcoes">← Voltar às opções</a>
+      </article>
+    </main>
+  </body>
+</html>

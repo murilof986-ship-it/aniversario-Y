@@ -20,6 +20,9 @@ app.get("/confirmar", (_request, response) => {
 app.get("/opcoes", (_request, response) => {
   response.sendFile(path.join(publicDirectory, "opcoes.html"));
 });
+app.get("/presentes", (_request, response) => {
+  response.sendFile(path.join(publicDirectory, "presentes.html"));
+});
 
 const server = app.listen(port, () => {
   console.log(`XV da Yasmin disponível em http://localhost:${port}`);

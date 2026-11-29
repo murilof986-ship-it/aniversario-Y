@@ -21,4 +21,4 @@ Sem as variáveis Turso, a aplicação guarda os convidados em `guests.sqlite` l
 3. Faça o deploy. A Vercel compila o servidor e publica as páginas estáticas; os dados ficam no Turso.
 
 As tabelas são criadas automaticamente na primeira requisição. As rotas do convite são `/`,
-`/opcoes` e `/confirmar`; o painel administrativo fica em `/admin`.
+`/opcoes`, `/confirmar` e `/presentes`; o painel administrativo fica em `/admin`.
