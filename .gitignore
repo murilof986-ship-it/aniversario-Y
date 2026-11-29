@@ -4,3 +4,5 @@ dist/
 guests.sqlite
 guests.sqlite-shm
 guests.sqlite-wal
+.vercel
+.env*
